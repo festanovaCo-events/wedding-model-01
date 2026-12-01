@@ -14,7 +14,7 @@
         <app-m01-declined-status *ngIf="isDeclined"></app-m01-declined-status>
 
         <!-- Mensaje de error cuando falla la carga -->
-        <app-m01-error-status *ngIf="error && !isConfirmed && !isDeclined" [error]="error"></app-m01-error-status>
+        <app-m01-error-status *ngIf="error && !isConfirmed && !isDeclined"></app-m01-error-status>
 
         <!-- Cuando hay una sola opción, mostrar como botón -->
         <div *ngIf="isSingleOption && !isConfirmed && !isDeclined && !error"

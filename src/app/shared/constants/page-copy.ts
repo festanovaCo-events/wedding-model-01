@@ -138,15 +138,18 @@ export const PAGE_COPY = {
       sent: 'Registro enviado correctamente.',
     },
     accepted: {
+      kicker: 'GRACIAS',
       title: '¡Ya confirmaste tu asistencia!',
       body: 'Estamos emocionados de celebrar contigo este día especial.',
       guests: 'Invitados',
     },
     declined: {
+      kicker: 'RESPUESTA RECIBIDA',
       title: 'Has confirmado que no asistirás',
       body: 'Lamentamos que no puedas acompañarnos. ¡Esperamos verte en otra ocasión especial!',
     },
     error: {
+      kicker: 'AVISO',
       title: 'Oops, algo salió mal',
       body: 'No pudimos cargar tu información de invitación en este momento.',
       hint: 'Por favor, intenta recargar la página o contacta con el organizador del evento.',
