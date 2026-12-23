@@ -14,7 +14,12 @@ import { ModalComponent } from '../../shared/components/common/modal/modal.compo
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
 import { InvitationService } from '../../shared/services/invitation.service';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
-import { INVITATION_QUERY, CONFIRMATION_GUIDE_STORAGE_KEY } from '../../shared/constants/invitation-query';
+import {
+  APP_ROUTES,
+  PREVIEW_QUERY_PARAM,
+  TOKEN_QUERY_PARAM,
+} from '../../shared/constants/navigation/app-routes.constant';
+import { STORAGE_FLAG_SET, STORAGE_KEYS } from '../../shared/constants/storage/storage-keys.constant';
 import { PAGE_COPY } from '../../shared/constants/page-copy';
 import { shouldRedirectToExpiredInvitation } from '../../shared/utils/confirmation-deadline';
 import { isPreviewMode } from '../../shared/utils/invitation-url';
@@ -71,7 +76,7 @@ export class M01PageComponent implements OnInit, OnDestroy {
 
         const status = data?.data.invitation.status;
         if (shouldRedirectToExpiredInvitation(status, this.isPreviewMode)) {
-          void this.router.navigate(['/expired'], {
+          void this.router.navigate([APP_ROUTES.expired], {
             queryParamsHandling: 'preserve',
             replaceUrl: true,
           });
@@ -90,7 +95,7 @@ export class M01PageComponent implements OnInit, OnDestroy {
   }
 
   private shouldShowConfirmationGuide(): boolean {
-    if (localStorage.getItem(CONFIRMATION_GUIDE_STORAGE_KEY)) {
+    if (localStorage.getItem(STORAGE_KEYS.confirmationGuideShown) === STORAGE_FLAG_SET) {
       return false;
     }
 
@@ -113,13 +118,13 @@ export class M01PageComponent implements OnInit, OnDestroy {
 
   private dismissConfirmationGuide(): void {
     this.showConfirmationGuide = false;
-    localStorage.setItem(CONFIRMATION_GUIDE_STORAGE_KEY, 'true');
+    localStorage.setItem(STORAGE_KEYS.confirmationGuideShown, STORAGE_FLAG_SET);
   }
 
   private loadInvitationData(): void {
     this.routeSubscription = this.route.queryParams.subscribe((params) => {
-      this.isPreviewMode = isPreviewMode(params[INVITATION_QUERY.preview]);
-      const invitation_token = params[INVITATION_QUERY.token];
+      this.isPreviewMode = isPreviewMode(params[PREVIEW_QUERY_PARAM]);
+      const invitation_token = params[TOKEN_QUERY_PARAM];
 
       if (invitation_token) {
         this.invitationLoadPending = true;

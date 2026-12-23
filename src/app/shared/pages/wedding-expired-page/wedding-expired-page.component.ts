@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { M01ExpiredBannerComponent } from '../../components/expired-banner/m01-expired-banner.component';
 import { M01InvitationCardComponent } from '../../components/invitation-card/m01-invitation-card.component';
-import { INVITATION_QUERY } from '../../constants/invitation-query';
+import { APP_ROUTES, TOKEN_QUERY_PARAM } from '../../constants/navigation/app-routes.constant';
 import { PAGE_COPY } from '../../constants/page-copy';
 import { WEDDING_INFO } from '../../constants/identity/wedding.constant';
 import { InvitationService } from '../../services/invitation.service';
@@ -52,7 +52,7 @@ export class WeddingExpiredPageComponent implements OnInit, OnDestroy {
         }
 
         if (invitation && !shouldShowExpiredInvitationPage(invitation.status)) {
-          void this.router.navigate(['/'], {
+          void this.router.navigate([APP_ROUTES.home], {
             queryParamsHandling: 'preserve',
             replaceUrl: true,
           });
@@ -60,7 +60,7 @@ export class WeddingExpiredPageComponent implements OnInit, OnDestroy {
       });
 
     this.routeSubscription = this.route.queryParams.subscribe((params) => {
-      const token = params[INVITATION_QUERY.token] as string | undefined;
+      const token = params[TOKEN_QUERY_PARAM] as string | undefined;
 
       if (token) {
         this.invitationUrl = invitationPageUrl(window.location.origin, token);
