@@ -9,7 +9,7 @@ import { M01DeclinedStatusComponent } from '../../shared/components/confirmation
 import { M01ErrorStatusComponent } from '../../shared/components/confirmations/error-status/m01-error-status.component';
 import { FEATURE_FLAGS as FLAGS } from '../../shared/constants/feature-flags';
 import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
 import { InvitationInfoResponse } from '../../shared/interfaces/invitation.interface';

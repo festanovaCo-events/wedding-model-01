@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AnimationItem } from 'lottie-web';
 import { AnimationOptions, LottieComponent } from 'ngx-lottie';
 import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 import { observeOnceVisible } from '../../shared/utils/observe-once-visible';
 

@@ -18,7 +18,7 @@ import { LoaderHeartComponent } from '../components/common/entrances/loader-hear
 import { SplashMusicComponent } from '../components/ui/lottie/splash-music/splash-music.component';
 import { FooterComponent } from '../components/common/footer/footer.component';
 import { PAGE_COPY } from '../constants/page-copy';
-import { WEDDING_INFO } from '../constants/wedding-info';
+import { WEDDING_INFO } from '../constants/identity/wedding.constant';
 import { ModalFlowService } from '../services/modal-flow.service';
 
 @Component({

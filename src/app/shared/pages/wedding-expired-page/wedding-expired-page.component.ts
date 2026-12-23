@@ -6,7 +6,7 @@ import { M01ExpiredBannerComponent } from '../../components/expired-banner/m01-e
 import { M01InvitationCardComponent } from '../../components/invitation-card/m01-invitation-card.component';
 import { INVITATION_QUERY } from '../../constants/invitation-query';
 import { PAGE_COPY } from '../../constants/page-copy';
-import { WEDDING_INFO } from '../../constants/wedding-info';
+import { WEDDING_INFO } from '../../constants/identity/wedding.constant';
 import { InvitationService } from '../../services/invitation.service';
 import { InvitationStateService } from '../../services/invitation-state.service';
 import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadline';

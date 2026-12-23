@@ -6,7 +6,7 @@ import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { Fancybox } from '@fancyapps/ui';
 import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ScriptLoaderService } from '../../shared/services/script-loader.service';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 import { fillCopy } from '../../shared/utils/fill-copy';

@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AnimationItem } from 'lottie-web';
 import { TitleCoupleComponent } from "../../shared/components/ui/title-couple/title-couple.component";
 import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 @Component({
   selector: 'app-m01-banner-home',

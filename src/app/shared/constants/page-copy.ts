@@ -1,4 +1,4 @@
-import { WEDDING_INFO } from './wedding-info';
+import { WEDDING_INFO } from './identity/wedding.constant';
 
 /**
  * Textos que arman la página. Los datos de la boda viven en WEDDING_INFO.
