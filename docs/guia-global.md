@@ -156,7 +156,7 @@ Para local puedes usar:
 NG_APP_API_BASE_URL=http://localhost:3000 node scripts/generate-environment.js
 ```
 
-Si no tienes backend disponible, puedes activar mocks de API en `src/app/constants/api-mock-flags.ts`.
+Si no tienes backend disponible, puedes activar mocks de API en `src/app/shared/constants/navigation/api-mock-flags.constant.ts`.
 
 ### Development
 
@@ -225,7 +225,7 @@ El proyecto tiene dos grupos de flags.
 Archivo:
 
 ```text
-src/app/constants/feature-flags.ts
+src/app/shared/constants/flags/feature-flags.constant.ts
 ```
 
 Controlan funcionalidades visibles de la invitacion:
@@ -253,7 +253,7 @@ export const FEATURE_FLAGS = {
 Archivo:
 
 ```text
-src/app/constants/api-mock-flags.ts
+src/app/shared/constants/navigation/api-mock-flags.constant.ts
 ```
 
 Controlan si cada endpoint usa mock o backend real:
@@ -471,7 +471,7 @@ NG_APP_API_BASE_URL=http://localhost:3000 node scripts/generate-environment.js
 Activa mocks en:
 
 ```text
-src/app/constants/api-mock-flags.ts
+src/app/shared/constants/navigation/api-mock-flags.constant.ts
 ```
 
 ### Cambie el tema pero no veo cambios
