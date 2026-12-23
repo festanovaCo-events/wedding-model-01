@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { API_MOCK_FLAGS } from '../constants/api-mock-flags';
-import { API_ROUTES } from '../constants/api-routes';
+import { API_MOCK_FLAGS } from '../constants/navigation/api-mock-flags.constant';
+import { API_ROUTES } from '../constants/navigation/api-routes.constant';
 import { InvitationMockApiService } from '../mocks/invitation-mock-api.service';
 import { 
   InvitationInfoResponse, 
