@@ -10,6 +10,7 @@ import {
   CONFIRMATION_TOAST_CLOSE_DELAY_MS,
   GUEST_STEP_DELAY_MS,
 } from '../../../constants/timing/ui-timing.constant';
+import type { ConfirmationStep } from '../../../interfaces/confirmation-step';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { InvitationService } from '../../../services/invitation.service';
 import { partialQuotasMessage } from '../../../utils/partial-quotas-message';
@@ -26,12 +27,7 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
   @Output() closeModal = new EventEmitter<void>();
   copy = CONFIRMATION_COPY;
 
-  currentStep:
-    | 'confirmation'
-    | 'loading'
-    | 'guests'
-    | 'decline-confirmation'
-    | 'partial-quotas-confirmation' = 'confirmation';
+  currentStep: ConfirmationStep = 'confirmation';
   isConfirmed: boolean | null = null;
 
   nameCurrent: string = '';
