@@ -1,9 +1,9 @@
-import { ACTIVE_THEME } from '../themes/active-theme';
+import { ACTIVE_THEME } from '../../themes/active-theme';
 
 const COUPLE_HASHTAG = '#Jorge&Yina';
 
 /**
- * Datos de esta boda: nombres, fechas, plazo, lugares y assets. Los textos de la página están en PAGE_COPY.
+ * Datos de esta boda: nombres, fechas, plazo, lugares y assets. Los textos de la página están en MODEL_01_INFO.
  */
 export const WEDDING_INFO = {
   // Información de la pareja

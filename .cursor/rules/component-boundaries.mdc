@@ -1,29 +1,28 @@
 ---
 description: Los componentes solo pintan. Interfaces, constantes, datos y utilidades viven fuera. Sin barrels ni magic strings.
-globs: src/**/*.ts
+globs: src/**/*.{ts,html}
 alwaysApply: true
 ---
 
 # Límites del componente
 
-Un archivo de componente (`src/app/components/`, `src/app/shared/components/`) exporta el componente y nada más. Si el archivo necesita un tipo, una constante, un texto fijo o una función, ese archivo no es su sitio.
+Un archivo de componente (`src/app/components/`, `src/app/shared/components/`) exporta la clase del componente y nada más. Si necesita un tipo, una constante, un texto fijo o una función pura, ese archivo no es su sitio.
 
 ## Dónde va cada cosa
 
-- Interfaces y tipos: `src/app/shared/interfaces/`.
-- Constantes (números, claves, límites, flags): `src/app/shared/constants/` (`FEATURE_FLAGS`, `API_ROUTES`, `API_MOCK_FLAGS`).
-- Datos de la boda (nombres, fechas, plazo, lugares, assets): `WEDDING_INFO` en `src/app/shared/constants/wedding-info.ts`.
-- Textos que arman la página: `PAGE_COPY` en `src/app/shared/constants/page-copy.ts`. El componente los usa; no los redeclara.
+- Interfaces y tipos compartidos: `src/app/shared/interfaces/`. Si el tipo solo describe el copy del modelo, vive junto a ese copy en `src/app/constants/copy/`.
+- Constantes (números, claves, límites) y copy: `src/app/constants/` y `src/app/shared/constants/`. El componente las recibe o las importa; no las declara.
+- Identidad de la boda: `src/app/shared/constants/identity/`. Rutas de la app y del API: `src/app/shared/constants/navigation/`. Copy compartido: `src/app/shared/constants/copy/`. Copy del modelo: `src/app/constants/copy/`. Identidad del modelo: `src/app/constants/identity/`. Iconos del modelo: `src/app/constants/icons/`. Assets del modelo: `src/app/constants/assets/`. Claves de almacenamiento: `src/app/shared/constants/storage/`. Tiempos de UI: `src/app/shared/constants/timing/`. Flags de UI: `src/app/shared/constants/flags/`.
+- Los archivos de constantes viven solo en `src/app/constants/` y `src/app/shared/constants/`. No se crean carpetas `constants/` dentro de layout, services o components.
 - Tema visual (paleta, assets, animaciones): `ACTIVE_THEME` en `src/app/shared/themes/`.
 - Utilidades (funciones puras, mapeos, formato, plazo): `src/app/shared/utils/`.
-- Rutas de la app: `src/app/app.routes.ts`. Rutas del API, teléfono, correo y anclas: `API_ROUTES` y `WEDDING_INFO`. No se reescriben dentro del componente.
 - El único acceso al API es `InvitationService`. El componente no arma URLs ni elige mock o real.
 
 No uses `src/app/features/`. Esa carpeta no existe en este modelo.
 
 ## Magic strings
 
-Una ruta, un `id` de sección, un teléfono, un correo o una clave de almacenamiento salen de `WEDDING_INFO`, `API_ROUTES` o el módulo de constantes que ya los define. Una clase de Tailwind y el texto que llega por input no son magic strings.
+Un texto de UI, un tope de cupos, una ruta de API o una clave de almacenamiento salen de `MODEL_01_INFO`, `WEDDING_INFO` o el módulo de constantes que ya los define. Una clase `m01-*` no es un magic string.
 
 ## Sin barrels
 
@@ -57,7 +56,8 @@ export class CardComponent {
 Eso vive al lado y el componente solo lo usa:
 
 ```ts
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import type { CardProps } from '../../shared/interfaces/card.interface';
 import { labelOf } from '../../shared/utils/label';
 
@@ -66,7 +66,7 @@ export class CardComponent {
   weddingInfo = WEDDING_INFO;
 
   label(): string {
-    return labelOf(this.title || WEDDING_INFO.couple.displayName);
+    return labelOf(this.title || MODEL_01_INFO.rsvp.confirmPresence);
   }
 }
 ```

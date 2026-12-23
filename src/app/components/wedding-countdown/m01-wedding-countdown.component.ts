@@ -2,8 +2,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { interval, Subscription } from 'rxjs';
 import { AnimationOptions, LottieComponent } from 'ngx-lottie';
 import { AnimationItem } from 'lottie-web';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 
 @Component({
@@ -15,7 +15,7 @@ import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 })
 export class M01WeddingCountdownComponent implements OnInit, OnDestroy {
   private animationItem: AnimationItem | undefined;
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
 
   options: AnimationOptions = {
     animationData: ACTIVE_THEME.animations.heartPulse,

@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AnimationItem } from 'lottie-web';
 import { AnimationOptions, LottieComponent } from 'ngx-lottie';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { MODEL_01_INFO } from '../../../../constants/copy/m01.constant';
 import { AnimationKey } from '../../../interfaces/event-card.interface';
 import { eventCardAnimation } from '../../../utils/event-card-animation';
 import { eventMapsHref } from '../../../utils/maps-href';
@@ -23,7 +23,7 @@ export class EventCardComponent implements OnInit {
   @Input() calendarRef = '';
   @Input() location = '';
   @Input() mapsUrl = '';
-  labels = PAGE_COPY.events;
+  labels = MODEL_01_INFO.events;
   options!: AnimationOptions;
   animationItem?: AnimationItem;
 

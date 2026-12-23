@@ -20,19 +20,19 @@
             </svg>
         </div>
         <h2 class="text-heading font-bold text-lg md:text-xl mb-2">
-            {{ pageCopy.guide.title }}
+            {{ info.guide.title }}
         </h2>
         <p class="text-theme-text text-xs md:text-sm mb-5">
-            {{ pageCopy.guide.body }}
+            {{ info.guide.body }}
         </p>
         <div class="flex flex-col gap-3 w-full max-w-xs mx-auto">
             <button (click)="openConfirmation()"
                 class="bg-primary hover:bg-primary-soft font-bold rounded-50 text-white px-5 py-2.5 md:px-6 md:py-3 text-sm md:text-base transition-all cursor-pointer shadow-md">
-                {{ pageCopy.rsvp.confirmPresence }}
+                {{ info.rsvp.confirmPresence }}
             </button>
             <button type="button" (click)="closeGuide()"
                 class="text-theme-text hover:text-primary-soft text-xs md:text-sm font-semibold transition-colors cursor-pointer">
-                {{ pageCopy.guide.later }}
+                {{ info.guide.later }}
             </button>
         </div>
     </div>

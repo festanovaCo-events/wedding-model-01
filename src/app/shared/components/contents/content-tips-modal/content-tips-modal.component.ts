@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { MODEL_01_INFO } from '../../../../constants/copy/m01.constant';
 
 @Component({
   selector: 'app-content-tips-modal',
@@ -10,5 +10,5 @@ import { PAGE_COPY } from '../../../constants/page-copy';
   styleUrl: './content-tips-modal.component.css',
 })
 export class ContentTipsModalComponent {
-  tipsContent = PAGE_COPY.modals.tipsAndNotes.description;
+  tipsContent = MODEL_01_INFO.modals.tipsAndNotes.description;
 }

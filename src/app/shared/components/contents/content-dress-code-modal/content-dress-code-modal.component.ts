@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { MODEL_01_INFO } from '../../../../constants/copy/m01.constant';
 
 @Component({
   selector: 'app-content-dress-code-modal',
@@ -10,5 +10,5 @@ import { PAGE_COPY } from '../../../constants/page-copy';
   styleUrl: './content-dress-code-modal.component.css',
 })
 export class ContentDressCodeModalComponent {
-  dressCodeContent = PAGE_COPY.modals.dressCode.description;
+  dressCodeContent = MODEL_01_INFO.modals.dressCode.description;
 }

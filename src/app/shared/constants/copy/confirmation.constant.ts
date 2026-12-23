@@ -1,0 +1,42 @@
+export const CONFIRMATION_COPY = {
+  attendQuestion: '¿Asistes a nuestra boda?',
+  attendYes: '¡Sí! Confirmo',
+  attendNo: 'No puedo :(',
+  declineTitle: '¿Estás seguro de no asistir?',
+  declineMessage:
+    'Al confirmar que no puedes asistir, ya no podrás modificar esta decisión después.',
+  declineSecondary: '¿Deseas continuar?',
+  declineConfirm: 'Sí, confirmo que no asistiré',
+  cancel: 'Cancelar',
+  partialTitle: '¿Confirmar registro?',
+  partialSecondary: 'No podrás modificar esto después. ¿Deseas continuar?',
+  partialConfirm: 'Sí, confirmar',
+  loading: 'Cargando...',
+  welcome: (hostName: string) => `¡Bienvenido ${hostName}!`,
+  guestsPrompt: 'Ingresa tus acompañantes',
+  guestPlaceholder: 'Nombre del acompañante',
+  saveGuest: 'Guardar',
+  guestList: (count: number, maximum: number) =>
+    `Lista de acompañantes (${count}/${maximum}):`,
+  guestMaximum: (maximum: number) => `Máximo ${maximum} acompañantes.`,
+  assigned: 'Asignado',
+  deleteGuest: 'Eliminar',
+  send: 'Enviar',
+  sent: 'Registro enviado correctamente.',
+  partialQuotas: (registered: number, seats: number) =>
+    `Solo estás registrando ${registered} de ${seats} cupos.`,
+  acceptedKicker: 'GRACIAS',
+  acceptedTitle: '¡Ya confirmaste tu asistencia!',
+  acceptedText: 'Estamos emocionados de celebrar contigo este día especial.',
+  guestsHeading: 'Invitados',
+  declinedKicker: 'RESPUESTA RECIBIDA',
+  declinedTitle: 'Has confirmado que no asistirás',
+  declinedText:
+    'Lamentamos que no puedas acompañarnos. ¡Esperamos verte en otra ocasión especial!',
+  errorKicker: 'AVISO',
+  errorTitle: 'Oops, algo salió mal',
+  errorText: 'No pudimos cargar tu información de invitación en este momento.',
+  errorHint:
+    'Por favor, intenta recargar la página o contacta con el organizador del evento.',
+  close: 'Cerrar',
+} as const;

@@ -1,0 +1,6 @@
+export const GUEST_STEP_DELAY_MS = 1500;
+export const MIN_LOADER_MS = 2000;
+export const MAX_LOADER_MS = 5000;
+export const SPLASH_PAUSE_DELAY_MS = 300;
+export const CONFIRMATION_TOAST_CLOSE_DELAY_MS = 300;
+export const CONFIRMATION_TOAST_TIMEOUT_MS = 5000;

@@ -8,14 +8,14 @@ El sistema permite seguir trabajando y probando flujos del frontend aunque el ba
 
 ## Archivos Principales
 
-- `src/app/constants/api-mock-flags.ts`: define qué endpoints usan mock o API real.
+- `src/app/shared/constants/navigation/api-mock-flags.constant.ts`: define qué endpoints usan mock o API real.
 - `src/app/mocks/invitation.mock.ts`: contiene las respuestas mock tipadas.
 - `src/app/services/invitation.service.ts`: decide si devuelve el mock o llama al backend.
-- `src/app/constants/api-routes.ts`: mantiene las rutas reales centralizadas.
+- `src/app/shared/constants/navigation/api-routes.constant.ts`: mantiene las rutas reales centralizadas.
 
 ## Cómo Activar o Desactivar Mocks
 
-Edita `src/app/constants/api-mock-flags.ts`:
+Edita `src/app/shared/constants/navigation/api-mock-flags.constant.ts`:
 
 ```typescript
 export const API_MOCK_FLAGS = {
@@ -100,7 +100,7 @@ Mantén la forma de los datos igual a la del backend para que los componentes se
 
 - Los mocks actuales simulan una API con estado en memoria durante la sesión: aceptar o rechazar actualiza el resultado posterior de `getInfo` para el mismo token.
 - Al recargar la página se reinicia el estado mock; no persiste en `localStorage`.
-- Los flags de API están separados de `src/app/constants/feature-flags.ts`, que queda reservado para controlar funcionalidades visuales o de UI.
+- Los flags de API están separados de `src/app/shared/constants/flags/feature-flags.constant.ts`, que queda reservado para controlar funcionalidades visuales o de UI.
 
 ## Verificación
 

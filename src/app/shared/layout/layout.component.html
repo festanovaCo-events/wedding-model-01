@@ -9,21 +9,21 @@
     (click)="$event.stopPropagation()">
     <div class="flex flex-col mb-6.25">
       <h1 class="text-38 leading-10 md:text-55 md:leading-12.5 mb-4 text-white w-full">
-        {{ pageCopy.welcome.title }}<br />{{ weddingInfo.couple.husbandName }} y {{ weddingInfo.couple.wifeName }}
+        {{ welcome.heartTitleLead }}<br />{{ weddingInfo.couple.husbandName }}{{ welcome.nameJoin }}{{ weddingInfo.couple.wifeName }}
       </h1>
       <span class="text-15 md:text-22 text-accent font-light">
-        {{ pageCopy.welcome.subtitle }}
+        {{ welcome.musicNote }}
       </span>
     </div>
 
     <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-1 w-full">
       <button (click)="onAccept(true)"
         class="bg-accent hover:bg-primary-soft font-bold rounded-50 text-white px-8.25 outline-none py-2 text-base transition-all cursor-pointer w-auto">
-        {{ pageCopy.welcome.enterWithMusic }}
+        {{ welcome.enterWithMusic }}
       </button>
       <button (click)="onAccept(false)"
         class="bg-accent hover:bg-primary-soft font-bold rounded-50 text-white px-8.25 outline-none py-2 text-base transition-all cursor-pointer w-auto">
-        {{ pageCopy.welcome.enterWithoutMusic }}
+        {{ welcome.enterWithoutMusic }}
       </button>
     </div>
   </div>

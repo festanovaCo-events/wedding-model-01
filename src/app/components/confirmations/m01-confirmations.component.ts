@@ -7,9 +7,9 @@ import { ContentConfirmationModalComponent } from '../../shared/components/confi
 import { M01ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/m01-confirmation-status.component';
 import { M01DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/m01-declined-status.component';
 import { M01ErrorStatusComponent } from '../../shared/components/confirmations/error-status/m01-error-status.component';
-import { FEATURE_FLAGS as FLAGS } from '../../shared/constants/feature-flags';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { FEATURE_FLAGS as FLAGS } from '../../shared/constants/flags/feature-flags.constant';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
 import { InvitationInfoResponse } from '../../shared/interfaces/invitation.interface';
@@ -34,7 +34,7 @@ export class M01ConfirmationsComponent implements OnInit, OnDestroy {
   
   isModalVisible = false;
   FEATURE_FLAGS = FLAGS;
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   weddingInfo = WEDDING_INFO;
   invitationData: InvitationInfoResponse | null = null;
   isConfirmed = false;

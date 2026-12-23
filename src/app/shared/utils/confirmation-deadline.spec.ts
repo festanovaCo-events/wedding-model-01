@@ -1,4 +1,4 @@
-import { WEDDING_INFO } from '../constants/wedding-info';
+import { WEDDING_INFO } from '../constants/identity/wedding.constant';
 import {
   isConfirmationDeadlinePassed,
   shouldRedirectToExpiredInvitation,

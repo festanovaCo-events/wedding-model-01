@@ -2,8 +2,9 @@ import { Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { AnimationItem } from 'lottie-web';
 import { AnimationOptions, LottieComponent } from 'ngx-lottie';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { MODEL_01_IDENTITY } from '../../constants/identity/m01.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 import { observeOnceVisible } from '../../shared/utils/observe-once-visible';
 
@@ -19,7 +20,8 @@ export class M01BannerInstagramComponent implements OnInit, OnDestroy {
   
   private animationItem: AnimationItem | undefined;
   private observer: IntersectionObserver | null = null;
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
+  identity = MODEL_01_IDENTITY;
   weddingInfo = WEDDING_INFO;
   shouldLoadAnimation = false;
 

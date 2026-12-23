@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PAGE_COPY } from '../../constants/page-copy';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 
 @Component({
   selector: 'app-m01-expired-banner',
@@ -11,5 +11,5 @@ import { PAGE_COPY } from '../../constants/page-copy';
 })
 export class M01ExpiredBannerComponent {
   @Input({ required: true }) deadline!: string;
-  pageCopy = PAGE_COPY;
+  copy = EXPIRED_INVITATION_COPY;
 }

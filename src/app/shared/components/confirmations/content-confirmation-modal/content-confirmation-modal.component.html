@@ -1,6 +1,6 @@
 <!-- Paso 1: Confirmar asistencia -->
 <div *ngIf="currentStep === 'confirmation'" class="step-content">
-    <h5 class="text-heading font-bold text-25 text-center">{{ copy.question }}</h5>
+    <h5 class="text-heading font-bold text-25 text-center">{{ copy.attendQuestion }}</h5>
 
     <div class="mb-4 flex flex-col gap-5 mt-6 items-center justify-center">
         <div class="">
@@ -9,7 +9,7 @@
                     (change)="isConfirmed = true; onConfirmChange()"
                     [checked]="isConfirmed === true"
                     class="form-radio text-primary" />
-                <span class="text-theme-text text-lg">{{ copy.accept }}</span>
+                <span class="text-theme-text text-lg">{{ copy.attendYes }}</span>
             </label>
 
             <label class="inline-flex items-center space-x-2 cursor-pointer">
@@ -17,7 +17,7 @@
                     (change)="isConfirmed = false; onConfirmChange()"
                     [checked]="isConfirmed === false"
                     class="form-radio text-primary" />
-                <span class="text-theme-text text-lg">{{ copy.decline }}</span>
+                <span class="text-theme-text text-lg">{{ copy.attendNo }}</span>
             </label>
         </div>
     </div>
@@ -59,18 +59,18 @@
             {{ welcomeLabel }}
         </p>
         <p class="text-theme-text text-sm md:text-base">
-            {{ copy.companionsPrompt }}
+            {{ copy.guestsPrompt }}
         </p>
     </div>
 
     <form class="mb-4 flex flex-col gap-4 items-center justify-center" (ngSubmit)="confirmSend()">
         <!-- Input solo si no se alcanzaron los cupos (considerando que el anfitrión ocupa un cupo) -->
         <div class="w-full flex flex-col gap-1" *ngIf="canAddMoreGuests">
-            <input type="text" [(ngModel)]="nameCurrent" [placeholder]="copy.companionPlaceholder"
+            <input type="text" [(ngModel)]="nameCurrent" [placeholder]="copy.guestPlaceholder"
                 class="border border-gray-300 rounded p-2 w-full mb-2 outline-none text-theme-text" name="nombre" />
             <button type="button" (click)="saveName()"
                 class="bg-white text-theme-text px-4 py-2 rounded-50 outline-none transition-all hover:bg-primary-soft hover:text-white w-full font-bold cursor-pointer">
-                {{ copy.save }}
+                {{ copy.saveGuest }}
             </button>
         </div>
 
@@ -90,7 +90,7 @@
                     <!-- Solo mostrar botón eliminar si NO es el anfitrión -->
                     <button *ngIf="nombre !== hostName" type="button" (click)="deleteName(i)"
                         class="text-primary-soft text-sm hover:underline cursor-pointer">
-                        {{ copy.remove }}
+                        {{ copy.deleteGuest }}
                     </button>
                 </li>
             </ul>

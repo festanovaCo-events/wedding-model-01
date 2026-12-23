@@ -3,10 +3,10 @@
   [ngStyle]="{'background-image': weddingInfo.assets.bannerImage ? 'url(' + weddingInfo.assets.bannerImage + ')' : 'none'}">
   <video #bgVideo *ngIf="weddingInfo.assets.bannerVideo" muted [muted]="true" playsinline autoplay loop
     preload="metadata" class="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" role="presentation"
-    [attr.aria-label]="pageCopy.banner.videoLabel">
+    [attr.aria-label]="info.banner.videoLabel">
     <source [src]="weddingInfo.assets.bannerVideo" type="video/mp4" />
     <p class="sr-only">
-      {{ pageCopy.banner.videoFallback }}
+      {{ info.banner.videoFallback }}
     </p>
   </video>
 

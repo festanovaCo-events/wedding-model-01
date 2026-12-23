@@ -5,8 +5,8 @@ import { CommonModule, NgOptimizedImage } from '@angular/common';
 
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { Fancybox } from '@fancyapps/ui';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ScriptLoaderService } from '../../shared/services/script-loader.service';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 import { fillCopy } from '../../shared/utils/fill-copy';
@@ -22,7 +22,7 @@ import { observeOnceVisible } from '../../shared/utils/observe-once-visible';
 export class M01PortraitsComponent implements OnInit, OnDestroy {
   @ViewChild('lottieContainer', { static: false }) lottieContainer!: ElementRef;
 
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   images = WEDDING_INFO.assets.portraits;
   private observer: IntersectionObserver | null = null;
   shouldLoadAnimation = false;
@@ -95,7 +95,7 @@ export class M01PortraitsComponent implements OnInit, OnDestroy {
   }
 
   portraitAlt(index: number): string {
-    return fillCopy(this.pageCopy.portraits.alt, {
+    return fillCopy(this.info.portraits.alt, {
       index: index + 1,
       total: this.images.length,
     });

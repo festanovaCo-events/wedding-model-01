@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { LottieComponent } from 'ngx-lottie';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 import { CircularModalComponent } from '../../shared/components/common/circular-modal/circular-modal.component';
 import { ContentDressCodeModalComponent } from '../../shared/components/contents/content-dress-code-modal/content-dress-code-modal.component';
@@ -25,7 +25,7 @@ import {
   styleUrl: './m01-instructions.component.css',
 })
 export class M01InstructionsComponent {
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   theme = ACTIVE_THEME;
   cards = visibleInstructionCards();
   showDressCodeModal = false;
