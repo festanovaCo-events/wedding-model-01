@@ -3,11 +3,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
+import { CONFIRMATION_TOAST_OPTIONS } from '../../../constants/timing/confirmation-flow.constant';
 import {
-  CONFIRMATION_STEP_DELAY_MS,
   CONFIRMATION_TOAST_CLOSE_DELAY_MS,
-  CONFIRMATION_TOAST_OPTIONS,
-} from '../../../constants/confirmation-flow';
+  GUEST_STEP_DELAY_MS,
+} from '../../../constants/timing/ui-timing.constant';
 import { PAGE_COPY } from '../../../constants/page-copy';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { InvitationService } from '../../../services/invitation.service';
@@ -110,7 +110,7 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
       
       setTimeout(() => {
         this.currentStep = 'guests';
-      }, CONFIRMATION_STEP_DELAY_MS);
+      }, GUEST_STEP_DELAY_MS);
     } else if (this.isConfirmed === false) {
       this.currentStep = 'decline-confirmation';
     }

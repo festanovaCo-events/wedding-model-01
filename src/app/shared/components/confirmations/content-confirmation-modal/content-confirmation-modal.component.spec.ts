@@ -4,7 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import { InvitationService } from '../../../services/invitation.service';
 import { InvitationStateService } from '../../../services/invitation-state.service';
-import { CONFIRMATION_STEP_DELAY_MS } from '../../../constants/confirmation-flow';
+import { GUEST_STEP_DELAY_MS } from '../../../constants/timing/ui-timing.constant';
 import { ContentConfirmationModalComponent } from './content-confirmation-modal.component';
 
 function invitationWithSeats(availableSeats: number): InvitationInfoResponse {
@@ -79,7 +79,7 @@ describe('ContentConfirmationModalComponent', () => {
     component.onConfirmChange();
     expect(component.currentStep).toBe('loading');
 
-    tick(CONFIRMATION_STEP_DELAY_MS);
+    tick(GUEST_STEP_DELAY_MS);
     expect(component.currentStep).toBe('guests');
 
     component.isConfirmed = false;

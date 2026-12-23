@@ -1,4 +1,4 @@
-import { FEATURE_FLAGS } from '../constants/feature-flags';
+import { FEATURE_FLAGS } from '../constants/flags/feature-flags.constant';
 import { PAGE_COPY } from '../constants/page-copy';
 
 export function visibleInstructionCards() {

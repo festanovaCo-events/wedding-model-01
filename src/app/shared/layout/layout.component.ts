@@ -18,6 +18,7 @@ import { LoaderHeartComponent } from '../components/common/entrances/loader-hear
 import { SplashMusicComponent } from '../components/ui/lottie/splash-music/splash-music.component';
 import { FooterComponent } from '../components/common/footer/footer.component';
 import { PAGE_COPY } from '../constants/page-copy';
+import { MAX_LOADER_MS, MIN_LOADER_MS, SPLASH_PAUSE_DELAY_MS } from '../constants/timing/ui-timing.constant';
 import { WEDDING_INFO } from '../constants/identity/wedding.constant';
 import { ModalFlowService } from '../services/modal-flow.service';
 
@@ -46,7 +47,7 @@ export class LayoutComponent implements OnInit {
 
   private audio: HTMLAudioElement | null = null;
   private isMusicPlaying = false;
-  private minTime = 2000;
+  private minTime = MIN_LOADER_MS;
   private startTime = 0;
 
   constructor(
@@ -58,14 +59,13 @@ export class LayoutComponent implements OnInit {
   ngOnInit(): void {
     this.startTime = Date.now();
 
-    const maxLoadTime = 5000;
     setTimeout(() => {
       if (this.isLoading) {
         this.isLoading = false;
         this.showContent = true;
         this.enableScroll();
       }
-    }, maxLoadTime);
+    }, MAX_LOADER_MS);
 
     setTimeout(() => {
       this.isLoading = false;
@@ -110,7 +110,7 @@ export class LayoutComponent implements OnInit {
         if (this.splashComp) {
           this.splashComp.pauseAnimation();
         }
-      }, 300);
+      }, SPLASH_PAUSE_DELAY_MS);
     }
   }
 
