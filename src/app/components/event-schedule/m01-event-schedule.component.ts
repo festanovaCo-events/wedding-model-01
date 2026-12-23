@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { EventCardComponent } from '../../shared/components/cards/event-card/event-card.component';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 
 @Component({
@@ -12,6 +12,6 @@ import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 })
 
 export class M01EventScheduleComponent {
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   weddingInfo = WEDDING_INFO;
 }

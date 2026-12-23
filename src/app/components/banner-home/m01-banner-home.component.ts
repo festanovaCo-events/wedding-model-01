@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AnimationItem } from 'lottie-web';
 import { TitleCoupleComponent } from "../../shared/components/ui/title-couple/title-couple.component";
-import { PAGE_COPY } from '../../shared/constants/page-copy';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 @Component({
@@ -15,7 +15,7 @@ import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 })
 export class M01BannerHomeComponent {
   private animationItem: AnimationItem | undefined;
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   weddingInfo = WEDDING_INFO;
 
   options: AnimationOptions = {

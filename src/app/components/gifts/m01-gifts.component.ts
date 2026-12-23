@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { AnimationItem } from 'lottie-web';
 import { AnimationOptions, LottieComponent } from 'ngx-lottie';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import { ACTIVE_THEME } from '../../shared/themes/active-theme';
 import { observeOnceVisible } from '../../shared/utils/observe-once-visible';
 
@@ -18,7 +18,7 @@ export class M01GiftsComponent implements OnInit, OnDestroy {
   
   private animationItem: AnimationItem | undefined;
   private observer: IntersectionObserver | null = null;
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   shouldLoadAnimation = false;
 
   options: AnimationOptions = {

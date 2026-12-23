@@ -1,8 +1,8 @@
 <section class="instructions">
     <div class="flex flex-col items-center justify-center relative z-999">
         <div class="flex flex-col justify-center items-center text-center">
-            <h2 class="text-heading text-40 md:text-6xl leading-15 mb-0 font-cookie">{{ pageCopy.instructions.title }}</h2>
-            <p class="text-theme-text text-base md:text-xl font-normal px-3.75">{{ pageCopy.instructions.description }}</p>
+            <h2 class="text-heading text-40 md:text-6xl leading-15 mb-0 font-cookie">{{ info.instructions.title }}</h2>
+            <p class="text-theme-text text-base md:text-xl font-normal px-3.75">{{ info.instructions.description }}</p>
         </div>
 
         <div class="w-full flex flex-wrap justify-center gap-6 mt-20">
@@ -29,19 +29,19 @@
     </div>
 
     <!-- Modal de Vestuario -->
-    <app-circular-modal [show]="showDressCodeModal" [title]="pageCopy.modals.dressCode.title"
+    <app-circular-modal [show]="showDressCodeModal" [title]="info.modals.dressCode.title"
         (close)="closeDressCodeModal()">
         <div icon class="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
-            <img [src]="theme.assets.instructionIcons.dressCode" [alt]="pageCopy.modals.dressCode.iconAlt" class="w-full h-full object-contain" />
+            <img [src]="theme.assets.instructionIcons.dressCode" [alt]="info.modals.dressCode.iconAlt" class="w-full h-full object-contain" />
         </div>
         <app-content-dress-code-modal></app-content-dress-code-modal>
     </app-circular-modal>
 
     <!-- Modal de Tips y Notas -->
-    <app-circular-modal [show]="showTipsModal" [title]="pageCopy.modals.tipsAndNotes.title"
+    <app-circular-modal [show]="showTipsModal" [title]="info.modals.tipsAndNotes.title"
         (close)="closeTipsModal()">
         <div icon class="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
-            <img [src]="theme.assets.instructionIcons.tips" [alt]="pageCopy.modals.tipsAndNotes.iconAlt" class="w-full h-full object-contain" />
+            <img [src]="theme.assets.instructionIcons.tips" [alt]="info.modals.tipsAndNotes.iconAlt" class="w-full h-full object-contain" />
         </div>
         <app-content-tips-modal></app-content-tips-modal>
     </app-circular-modal>

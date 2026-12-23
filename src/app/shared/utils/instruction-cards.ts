@@ -1,8 +1,8 @@
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import { FEATURE_FLAGS } from '../constants/flags/feature-flags.constant';
-import { PAGE_COPY } from '../constants/page-copy';
 
 export function visibleInstructionCards() {
-  return PAGE_COPY.instructions.cards.filter((card) =>
+  return MODEL_01_INFO.instructions.cards.filter((card) =>
     card.id === 'music' ? FEATURE_FLAGS.MUSIC_CARD : true,
   );
 }

@@ -14,13 +14,13 @@ import { ModalComponent } from '../../shared/components/common/modal/modal.compo
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
 import { InvitationService } from '../../shared/services/invitation.service';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import {
   APP_ROUTES,
   PREVIEW_QUERY_PARAM,
   TOKEN_QUERY_PARAM,
 } from '../../shared/constants/navigation/app-routes.constant';
 import { STORAGE_FLAG_SET, STORAGE_KEYS } from '../../shared/constants/storage/storage-keys.constant';
-import { PAGE_COPY } from '../../shared/constants/page-copy';
 import { INVITATION_MESSAGES } from '../../shared/constants/copy/invitation-messages.constant';
 import { shouldRedirectToExpiredInvitation } from '../../shared/utils/confirmation-deadline';
 import { isPreviewMode } from '../../shared/utils/invitation-url';
@@ -43,7 +43,7 @@ import { isPreviewMode } from '../../shared/utils/invitation-url';
   templateUrl: './m01-page.component.html',
 })
 export class M01PageComponent implements OnInit, OnDestroy {
-  pageCopy = PAGE_COPY;
+  info = MODEL_01_INFO;
   showConfirmationGuide = false;
   private welcomeAccepted = false;
   private invitationLoadPending = false;
