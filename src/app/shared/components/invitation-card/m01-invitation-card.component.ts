@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { PAGE_COPY } from '../../constants/page-copy';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 import { withPreviewQuery } from '../../utils/invitation-url';
 
 @Component({
@@ -13,7 +13,7 @@ import { withPreviewQuery } from '../../utils/invitation-url';
 })
 export class M01InvitationCardComponent implements OnChanges {
   @Input() invitationUrl = '';
-  pageCopy = PAGE_COPY;
+  copy = EXPIRED_INVITATION_COPY;
 
   isOpen = false;
   iframeInteractive = false;

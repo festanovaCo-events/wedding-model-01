@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-circular-modal',
@@ -10,7 +10,7 @@ import { PAGE_COPY } from '../../../constants/page-copy';
   styleUrl: './circular-modal.component.css',
 })
 export class CircularModalComponent {
-  pageCopy = PAGE_COPY;
+  closeLabel = CONFIRMATION_COPY.close;
   @Input() show = false;
   @Input() iconPath?: string;
   @Input() title: string = '';

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-m01-error-status',
@@ -7,5 +7,5 @@ import { PAGE_COPY } from '../../../constants/page-copy';
   templateUrl: './m01-error-status.component.html',
 })
 export class M01ErrorStatusComponent {
-  readonly pageCopy = PAGE_COPY;
+  readonly copy = CONFIRMATION_COPY;
 }

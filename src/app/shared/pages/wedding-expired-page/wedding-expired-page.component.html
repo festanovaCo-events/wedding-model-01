@@ -10,17 +10,17 @@
       </div>
 
       <p class="text-xs tracking-quarter uppercase text-accent">
-        {{ pageCopy.expired.eyebrow }}
+        {{ copy.kicker }}
       </p>
 
       <h1 class="font-cookie text-4xl md:text-5xl text-heading leading-snug">
-        {{ pageCopy.expired.greeting }} {{ inviteeName }}
+        {{ copy.greeting }} {{ inviteeName }}
       </h1>
 
       <p class="text-sm text-theme-text max-w-sm leading-relaxed">
-        {{ pageCopy.expired.introBefore }}
+        {{ copy.pendingLead }}
         <span class="font-semibold text-heading">{{ coupleName }}</span>.
-        {{ pageCopy.expired.introAfter }}
+        {{ copy.pendingTail }}
       </p>
     </header>
 
@@ -28,10 +28,10 @@
 
     <div class="rounded-2xl bg-white border border-theme-border px-6 py-5 flex flex-col gap-3">
       <h2 class="font-cookie text-2xl text-heading">
-        {{ pageCopy.expired.meaningTitle }}
+        {{ copy.meaningTitle }}
       </h2>
       <ul class="flex flex-col gap-2 text-sm text-theme-text leading-relaxed list-none m-0 p-0">
-        <li *ngFor="let point of pageCopy.expired.points" class="flex items-start gap-2.5">
+        <li *ngFor="let point of copy.points" class="flex items-start gap-2.5">
           <span aria-hidden="true" class="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
           <span>
             {{ point.before }}<strong *ngIf="point.emphasis" class="text-heading font-semibold">{{ point.emphasis }}</strong>{{ point.after }}
@@ -44,7 +44,7 @@
 
     <footer class="text-center">
       <p class="text-xs text-muted leading-relaxed max-w-md mx-auto">
-        {{ pageCopy.expired.footnote }}
+        {{ copy.footnote }}
       </p>
     </footer>
   </div>

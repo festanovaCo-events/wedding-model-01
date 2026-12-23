@@ -21,6 +21,7 @@ import {
 } from '../../shared/constants/navigation/app-routes.constant';
 import { STORAGE_FLAG_SET, STORAGE_KEYS } from '../../shared/constants/storage/storage-keys.constant';
 import { PAGE_COPY } from '../../shared/constants/page-copy';
+import { INVITATION_MESSAGES } from '../../shared/constants/copy/invitation-messages.constant';
 import { shouldRedirectToExpiredInvitation } from '../../shared/utils/confirmation-deadline';
 import { isPreviewMode } from '../../shared/utils/invitation-url';
 
@@ -138,7 +139,7 @@ export class M01PageComponent implements OnInit, OnDestroy {
           },
           error: (error) => {
             console.error('Error al cargar datos de invitación:', error);
-            this.invitationStateService.setError(PAGE_COPY.messages.loadError);
+            this.invitationStateService.setError(INVITATION_MESSAGES.loadError);
             this.invitationStateService.setLoading(false);
             this.invitationLoadPending = false;
 

@@ -5,7 +5,8 @@ import { Subscription } from 'rxjs';
 import { M01ExpiredBannerComponent } from '../../components/expired-banner/m01-expired-banner.component';
 import { M01InvitationCardComponent } from '../../components/invitation-card/m01-invitation-card.component';
 import { APP_ROUTES, TOKEN_QUERY_PARAM } from '../../constants/navigation/app-routes.constant';
-import { PAGE_COPY } from '../../constants/page-copy';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
+import { INVITATION_MESSAGES } from '../../constants/copy/invitation-messages.constant';
 import { WEDDING_INFO } from '../../constants/identity/wedding.constant';
 import { InvitationService } from '../../services/invitation.service';
 import { InvitationStateService } from '../../services/invitation-state.service';
@@ -20,9 +21,9 @@ import { invitationPageUrl } from '../../utils/invitation-url';
   styleUrl: './wedding-expired-page.component.css',
 })
 export class WeddingExpiredPageComponent implements OnInit, OnDestroy {
-  pageCopy = PAGE_COPY;
+  copy = EXPIRED_INVITATION_COPY;
   weddingInfo = WEDDING_INFO;
-  inviteeName: string = PAGE_COPY.messages.fallbackInviteeName;
+  inviteeName: string = EXPIRED_INVITATION_COPY.fallbackName;
   invitationUrl = '';
   private routeSubscription?: Subscription;
   private invitationSubscription?: Subscription;
@@ -101,7 +102,7 @@ export class WeddingExpiredPageComponent implements OnInit, OnDestroy {
         this.invitationStateService.setLoading(false);
       },
       error: () => {
-        this.invitationStateService.setError(PAGE_COPY.messages.loadError);
+        this.invitationStateService.setError(INVITATION_MESSAGES.loadError);
         this.invitationStateService.setLoading(false);
       },
     });

@@ -3,15 +3,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 import { CONFIRMATION_TOAST_OPTIONS } from '../../../constants/timing/confirmation-flow.constant';
+import { INVITATION_MESSAGES } from '../../../constants/copy/invitation-messages.constant';
 import {
   CONFIRMATION_TOAST_CLOSE_DELAY_MS,
   GUEST_STEP_DELAY_MS,
 } from '../../../constants/timing/ui-timing.constant';
-import { PAGE_COPY } from '../../../constants/page-copy';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { InvitationService } from '../../../services/invitation.service';
-import { fillCopy } from '../../../utils/fill-copy';
 import { partialQuotasMessage } from '../../../utils/partial-quotas-message';
 import { ConfirmAlertComponent } from '../../common/confirm-alert/confirm-alert.component';
 
@@ -24,8 +24,8 @@ import { ConfirmAlertComponent } from '../../common/confirm-alert/confirm-alert.
 })
 export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
   @Output() closeModal = new EventEmitter<void>();
-  copy = PAGE_COPY.rsvp;
-  
+  copy = CONFIRMATION_COPY;
+
   currentStep:
     | 'confirmation'
     | 'loading'
@@ -33,14 +33,14 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
     | 'decline-confirmation'
     | 'partial-quotas-confirmation' = 'confirmation';
   isConfirmed: boolean | null = null;
-  
+
   nameCurrent: string = '';
   listName: string[] = [];
   maximumQuotas = 0;
   registrationSent: boolean = false;
   hostName: string = '';
   private subscription?: Subscription;
-  
+
   private token: string = '';
 
   get additionalGuests(): string[] {
@@ -61,14 +61,14 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
     this.subscription = this.invitationStateService.getInvitationData$().subscribe(data => {
       if (data) {
         this.token = data.data.invitation.token || '';
-        
+
         this.hostName = data.data.invitation.name || '';
         this.maximumQuotas = data.data.available_seats;
-        
+
         if (this.hostName) {
           this.listName = [this.hostName];
         }
-        
+
         if (data.data.invitation.guests && data.data.invitation.guests.length > 0) {
           const guestNames = data.data.invitation.guests.map(guest => guest.name);
           guestNames.forEach(guestName => {
@@ -107,7 +107,7 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
   onConfirmChange() {
     if (this.isConfirmed === true) {
       this.currentStep = 'loading';
-      
+
       setTimeout(() => {
         this.currentStep = 'guests';
       }, GUEST_STEP_DELAY_MS);
@@ -118,7 +118,7 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
 
   confirmDecline() {
     if (!this.token) {
-      this.notify('error', PAGE_COPY.messages.toasts.missingInvitation);
+      this.notify('error', INVITATION_MESSAGES.missingToken);
       return;
     }
 
@@ -127,18 +127,18 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
     this.invitationService.declineInvitation(this.token).subscribe({
       next: () => {
         this.reloadInvitationData();
-        
+
         this.reset();
         this.closeModal.emit();
-        
+
         setTimeout(() => {
-          this.notify('info', PAGE_COPY.messages.toasts.declined);
+          this.notify('info', INVITATION_MESSAGES.declined);
         }, CONFIRMATION_TOAST_CLOSE_DELAY_MS);
       },
       error: (error) => {
         console.error('Error al rechazar la invitación:', error);
         this.currentStep = 'decline-confirmation';
-        this.notify('error', PAGE_COPY.messages.toasts.declineFailed);
+        this.notify('error', INVITATION_MESSAGES.declineError);
       }
     });
   }
@@ -190,23 +190,20 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
   }
 
   get welcomeLabel(): string {
-    return fillCopy(this.copy.welcome, { name: this.hostName });
+    return this.copy.welcome(this.hostName);
   }
 
   get guestListLabel(): string {
-    return fillCopy(this.copy.guestList, {
-      count: this.listName.length,
-      maximum: this.maximumQuotas,
-    });
+    return this.copy.guestList(this.listName.length, this.maximumQuotas);
   }
 
   get maximumGuestsLabel(): string {
-    return fillCopy(this.copy.maximumGuests, { maximum: this.maximumQuotas });
+    return this.copy.guestMaximum(this.maximumQuotas);
   }
 
   send() {
     if (!this.token) {
-      this.notify('error', PAGE_COPY.messages.toasts.missingInvitation);
+      this.notify('error', INVITATION_MESSAGES.missingToken);
       return;
     }
 
@@ -218,19 +215,19 @@ export class ContentConfirmationModalComponent implements OnInit, OnDestroy {
     this.invitationService.acceptInvitation(this.token, guestNames).subscribe({
       next: () => {
         this.reloadInvitationData();
-        
+
         this.reset();
         this.closeModal.emit();
-        
+
         setTimeout(() => {
-          this.notify('success', PAGE_COPY.messages.toasts.accepted);
+          this.notify('success', INVITATION_MESSAGES.accepted);
         }, CONFIRMATION_TOAST_CLOSE_DELAY_MS);
       },
       error: (error) => {
         console.error('Error al aceptar la invitación:', error);
         this.currentStep = 'guests';
         this.registrationSent = false;
-        this.notify('error', PAGE_COPY.messages.toasts.acceptFailed);
+        this.notify('error', INVITATION_MESSAGES.acceptError);
       }
     });
   }

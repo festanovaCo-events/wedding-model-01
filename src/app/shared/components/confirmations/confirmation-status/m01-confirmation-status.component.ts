@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 import type { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import {
   confirmedGuestNamesFromInvitation,
@@ -14,7 +14,7 @@ import {
 export class M01ConfirmationStatusComponent {
   @Input() invitationData: InvitationInfoResponse | null = null;
 
-  readonly pageCopy = PAGE_COPY;
+  readonly copy = CONFIRMATION_COPY;
 
   get confirmedGuestNames(): string[] {
     return confirmedGuestNamesFromInvitation(this.invitationData);

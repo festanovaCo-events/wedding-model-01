@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { SITE_CREDIT } from '../../../constants/copy/site-credit.constant';
 
 @Component({
   selector: 'app-footer',
@@ -9,5 +9,5 @@ import { PAGE_COPY } from '../../../constants/page-copy';
   styleUrl: './footer.component.css'
 })
 export class FooterComponent {
-  pageCopy = PAGE_COPY;
+  readonly credit = SITE_CREDIT;
 }

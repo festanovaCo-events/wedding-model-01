@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PAGE_COPY } from '../../../constants/page-copy';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-modal',
@@ -10,7 +10,7 @@ import { PAGE_COPY } from '../../../constants/page-copy';
   styleUrl: './modal.component.css',
 })
 export class ModalComponent {
-  pageCopy = PAGE_COPY;
+  closeLabel = CONFIRMATION_COPY.close;
   @Input() show = false;
   @Output() close = new EventEmitter<void>();
 
